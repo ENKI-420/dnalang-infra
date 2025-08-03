@@ -1,0 +1,21 @@
+// Finance Transaction DNA Schema
+schema financeTransaction {
+  field transactionId: { type: "string", required: true }
+  field timestamp: { type: "datetime", required: true }
+  field userId: { type: "string", required: true }
+  field auditHash: { type: "string", required: true }
+  field currency: { enum: ["USD", "EUR", "JPY"], required: true }
+  field amount: { type: "decimal", min: 0, required: true }
+  field orderType: { enum: ["buy", "sell"], required: true }
+  field quantity: { type: "integer", min: 1, required: true }
+  error_handling: { onLimit: "reject", onInvalidCurrency: "flag" }
+  validation {
+    tradeSize: { min: 1, max: 1000000 }
+    pricingModel: { enum: ["TWAP", "VWAP", "QuantumOpt"] }
+  }
+  compliance: {
+    PCI_DSS: true
+    SOX: true
+    Dodd_Frank: true
+  }
+}

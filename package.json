@@ -1,0 +1,9 @@
+{
+  "name": "agile-defense-systems",
+  "version": "1.0.0",
+  "description": "Agile Defense Systems - Quantum Defense Solutions",
+  "scripts": {
+    "dev": "python3 -m http.server 3000"
+  },
+  "author": "Agile Defense Systems, LLC"
+}
